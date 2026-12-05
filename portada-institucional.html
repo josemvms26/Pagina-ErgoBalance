@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portada institucional · ErgoBalance</title>
+<style>body{margin:0;background:#f5efe4;color:#34443b;font:1rem/1.7 system-ui}.hoja{max-width:710px;margin:2rem auto;padding:3rem clamp(1rem,6vw,4rem);background:white;text-align:center;border-top:8px solid #768b77}h1{font:2.8rem Georgia,serif}h2{font:1.4rem Georgia,serif}dl{text-align:left;margin:3rem auto;max-width:30rem}dt{font-weight:bold}dd{margin:0 0 .65rem;overflow-wrap:anywhere}button{padding:.7rem 1rem;border:0;background:#34443b;color:white;border-radius:.35rem;font:inherit;cursor:pointer}.privado{padding:1rem;background:#f5efe4}@media print{body{background:white}.hoja{margin:0;max-width:none}.privado,button{display:none}}</style></head>
+<body><main class="hoja"><p class="privado">Uso privado. Edita los campos entre corchetes y reemplaza el enlace. Puedes imprimir el PDF directamente. Los cambios en pantalla se pierden al cerrar el archivo.</p>
+<p><strong>Universidad Privada de la Península</strong><br>Campus Mérida<br>Licenciatura en Psicología</p><h1>ErgoBalance</h1><h2>Consultoría ergonómica digital</h2><p>Examen ordinario de Ergonomía</p><p>Análisis simulado del puesto de recepcionista en el Centro Psicológico Armonía</p>
+<dl><dt>Alumna</dt><dd contenteditable="true" aria-label="Nombre de la alumna">[Nombre completo]</dd><dt>Docente</dt><dd contenteditable="true" aria-label="Nombre del docente">Ariel Oswaldo Rodríguez Chan</dd><dt>Grupo y ciclo</dt><dd contenteditable="true" aria-label="Grupo y ciclo">7 AV · 26-3</dd><dt>Lugar y fecha</dt><dd contenteditable="true" aria-label="Lugar y fecha">Mérida, Yucatán, México · [Fecha de entrega]</dd><dt>Enlace al sitio</dt><dd><a id="enlace" href="https://USUARIO.github.io/ergobalance/" contenteditable="true" aria-label="Enlace al sitio">https://USUARIO.github.io/ergobalance/</a></dd></dl>
+<button type="button" id="imprimir">Imprimir o guardar PDF</button></main><script>
+const enlace = document.getElementById('enlace');
+function actualizarEnlace() {
+ const valor = enlace.textContent.trim();
+ if (valor.startsWith('https://')) enlace.href = valor;
+}
+enlace.addEventListener('input', actualizarEnlace);
+window.addEventListener('beforeprint', actualizarEnlace);
+document.getElementById('imprimir').onclick = () => window.print();
+</script></body></html>
